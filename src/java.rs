@@ -1,12 +1,10 @@
 use crate::api::{self, Progress};
-
 use colored::Colorize;
-use dirs::home_dir;
 use flate2::read::GzDecoder;
 use human_bytes::human_bytes;
 use serde::Deserialize;
 use sha2::Digest;
-use std::{fs::File, io::Write, path::Path, sync::LazyLock};
+use std::{env::home_dir, fs::File, io::Write, path::Path, sync::LazyLock};
 use tar::Archive as TarArchive;
 use zip::ZipArchive;
 

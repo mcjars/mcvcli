@@ -1,5 +1,4 @@
 use crate::java;
-
 use clap::ArgMatches;
 use colored::Colorize;
 use dialoguer::{FuzzySelect, theme::ColorfulTheme};

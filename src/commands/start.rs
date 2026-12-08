@@ -1,6 +1,5 @@
 use crate::api::{self, Progress};
 use crate::{config, detached, java};
-
 use clap::ArgMatches;
 use colored::Colorize;
 use dialoguer::{Confirm, theme::ColorfulTheme};

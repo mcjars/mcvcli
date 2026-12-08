@@ -1,5 +1,4 @@
 use crate::{api, config};
-
 use clap::ArgMatches;
 use colored::Colorize;
 use dialoguer::{MultiSelect, theme::ColorfulTheme};

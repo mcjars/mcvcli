@@ -1,5 +1,4 @@
 use crate::{api, config};
-
 use clap::ArgMatches;
 use colored::Colorize;
 use flate2::bufread::GzDecoder;

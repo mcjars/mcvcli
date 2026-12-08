@@ -1,8 +1,8 @@
 use crate::{backups, config};
-
 use clap::ArgMatches;
 use colored::Colorize;
 use human_bytes::human_bytes;
+use jiff::tz::TimeZone;
 
 pub async fn list(_matches: &ArgMatches) -> Result<i32, anyhow::Error> {
     let _config = config::Config::new(".mcvcli.json", false);
@@ -43,7 +43,8 @@ pub async fn list(_matches: &ArgMatches) -> Result<i32, anyhow::Error> {
             "created:".bright_black(),
             backup
                 .created
-                .format("%Y-%m-%d %H:%M:%S")
+                .to_zoned_datetime(TimeZone::system())
+                .strftime("%Y-%m-%d %H:%M:%S")
                 .to_string()
                 .cyan()
         );

@@ -1,5 +1,4 @@
 use crate::{api, config, jar, java, modpack};
-
 use clap::ArgMatches;
 use colored::Colorize;
 use dialoguer::{FuzzySelect, Input, Select, theme::ColorfulTheme};

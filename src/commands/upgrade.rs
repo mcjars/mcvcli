@@ -1,13 +1,12 @@
 use crate::api::{self, Progress};
-
 use clap::ArgMatches;
 use colored::Colorize;
 use dialoguer::{Confirm, theme::ColorfulTheme};
 use human_bytes::human_bytes;
+use liblzma::read::XzDecoder;
 use serde::Deserialize;
 use std::{env::temp_dir, fs::File, io::Write, path::Path};
 use tar::Archive as TarArchive;
-use xz2::read::XzDecoder;
 use zip::ZipArchive;
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");

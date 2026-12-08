@@ -1,5 +1,4 @@
 use crate::{backups, config};
-
 use clap::ArgMatches;
 use colored::Colorize;
 use dialoguer::{Confirm, theme::ColorfulTheme};

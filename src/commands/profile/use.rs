@@ -1,5 +1,4 @@
 use crate::{config, detached, profiles};
-
 use clap::ArgMatches;
 use colored::Colorize;
 use dialoguer::{FuzzySelect, theme::ColorfulTheme};

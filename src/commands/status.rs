@@ -1,9 +1,8 @@
 use crate::{config, detached};
-
-use chrono::DateTime;
 use clap::ArgMatches;
 use colored::Colorize;
 use human_bytes::human_bytes;
+use jiff::Timestamp;
 
 pub async fn status(_matches: &ArgMatches) -> Result<i32, anyhow::Error> {
     let config = config::Config::new(".mcvcli.json", false);
@@ -46,13 +45,14 @@ pub async fn status(_matches: &ArgMatches) -> Result<i32, anyhow::Error> {
         human_bytes(process.memory() as f64).cyan()
     );
 
-    let uptime = chrono::Utc::now().timestamp() - process.start_time() as i64;
+    let uptime = Timestamp::now().as_second() - process.start_time() as i64;
     println!(
         "  {} {} ({}h {}m {}s)",
         "start time:  ".bright_black(),
-        DateTime::from_timestamp(process.start_time() as i64, 0)
+        Timestamp::from_second(process.start_time() as i64)
+            .ok()
             .ok_or_else(|| anyhow::anyhow!("invalid process start time"))?
-            .format("%Y-%m-%d %H:%M:%S")
+            .strftime("%Y-%m-%d %H:%M:%S")
             .to_string()
             .cyan(),
         (uptime / 3600).to_string().cyan(),

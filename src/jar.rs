@@ -4,7 +4,6 @@ use crate::api::{
     modrinth::Project,
 };
 use crate::config::Config;
-
 use colored::Colorize;
 use human_bytes::human_bytes;
 use indexmap::IndexMap;

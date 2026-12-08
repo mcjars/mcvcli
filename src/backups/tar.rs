@@ -1,9 +1,9 @@
 use crate::{api::Progress, backups::counting_reader::CountingReader};
 use colored::Colorize;
 use flate2::{Compression, read::GzDecoder, write::GzEncoder};
+use liblzma::{read::XzDecoder, write::XzEncoder};
 use std::{fs::File, io::Write, path::Path, sync::Arc};
 use tar::{Archive, Builder};
-use xz2::{read::XzDecoder, write::XzEncoder};
 
 fn recursive_add_directory(
     tar: &mut Builder<Box<dyn Write>>,

@@ -1,5 +1,4 @@
 use crate::api;
-
 use serde::Deserialize;
 
 #[derive(Deserialize)]

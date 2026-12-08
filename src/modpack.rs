@@ -3,7 +3,6 @@ use crate::{
     jar,
     progress::Progress as ProgressBar,
 };
-
 use colored::Colorize;
 use human_bytes::human_bytes;
 use serde::Deserialize;
@@ -137,7 +136,9 @@ pub async fn install(directory: &str, version: &Version) -> Result<(), anyhow::E
 
     println!(" {}", "downloading files...".bright_black().italic());
 
-    let terminal_width = term_size::dimensions().map(|d| d.0).unwrap_or(80);
+    let terminal_width = terminal_size::terminal_size()
+        .map(|(w, _)| w.0 as usize)
+        .unwrap_or(80);
     for files in index.files.chunks(10) {
         let progress = Arc::new(Mutex::new(ProgressBar::with_capacity(10)));
         let mut handles = Vec::new();

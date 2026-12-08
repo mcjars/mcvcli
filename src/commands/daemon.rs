@@ -1,5 +1,4 @@
 use crate::detached::{self, State};
-
 use interprocess::local_socket::{GenericNamespaced, ListenerOptions, ToNsName, tokio::prelude::*};
 use rand::{RngExt, distr::Alphanumeric};
 use std::{collections::VecDeque, fs::File, io::Write, sync::Arc, time::Duration};

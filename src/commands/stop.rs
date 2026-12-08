@@ -1,5 +1,4 @@
 use crate::detached;
-
 use clap::ArgMatches;
 use colored::Colorize;
 use tokio::io::AsyncWriteExt;
@@ -11,15 +10,18 @@ async fn force_kill() {
         detached::cleanup();
         return;
     };
-    let Ok(sys) = sysinfo::System::new_all() else {
+    let Ok(mut sys) = sysinfo::System::new_all() else {
         detached::cleanup();
         return;
     };
 
-    let pids = [state.java_pid, state.daemon_pid];
+    let pids = [
+        sysinfo::Pid::from(state.java_pid as usize),
+        sysinfo::Pid::from(state.daemon_pid as usize),
+    ];
 
     for pid in pids {
-        if let Some(process) = sys.process(sysinfo::Pid::from(pid as usize)) {
+        if let Some(process) = sys.process(pid) {
             process.kill_with(sysinfo::Signal::Kill);
         }
     }
@@ -27,9 +29,12 @@ async fn force_kill() {
     // Wait for the kills to actually land before clearing state, so a follow-up `start` doesn't
     // race a not-yet-dead server still holding the port.
     for _ in 0..50 {
-        let alive = pids
-            .iter()
-            .any(|pid| sys.process(sysinfo::Pid::from(*pid as usize)).is_some());
+        sys.refresh_processes(sysinfo::ProcessesToUpdate::Some(&pids), true);
+
+        let alive = pids.iter().any(|pid| {
+            sys.process(*pid)
+                .is_some_and(|process| process.status() != sysinfo::ProcessStatus::Zombie)
+        });
         if !alive {
             break;
         }

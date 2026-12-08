@@ -1,5 +1,4 @@
 use crate::{commands, config, profiles};
-
 use clap::ArgMatches;
 use colored::Colorize;
 

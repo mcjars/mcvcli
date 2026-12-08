@@ -33,7 +33,7 @@ impl Progress {
     pub fn new() -> Progress {
         let out = BufWriter::new(std::io::stderr());
         let bars = vec![];
-        let size = term_size::dimensions();
+        let size = terminal_size::terminal_size().map(|(w, h)| (w.0 as usize, h.0 as usize));
         Progress { bars, out, size }
     }
 
@@ -41,7 +41,7 @@ impl Progress {
     pub fn with_capacity(capacity: usize) -> Progress {
         let out = BufWriter::new(std::io::stderr());
         let bars = Vec::with_capacity(capacity);
-        let size = term_size::dimensions();
+        let size = terminal_size::terminal_size().map(|(w, h)| (w.0 as usize, h.0 as usize));
         Progress { bars, out, size }
     }
 

@@ -1,4 +1,4 @@
-use chrono::{DateTime, Local};
+use jiff::Timestamp;
 use serde::Deserialize;
 use std::path::Path;
 
@@ -25,7 +25,7 @@ pub struct Backup {
     pub size: u64,
     pub format: BackupFormat,
 
-    pub created: DateTime<Local>,
+    pub created: Timestamp,
 }
 
 pub fn list() -> Vec<Backup> {
@@ -60,8 +60,9 @@ pub fn list() -> Vec<Backup> {
 
             let created = metadata
                 .created()
-                .map(DateTime::from)
-                .unwrap_or_else(|_| Local::now());
+                .ok()
+                .and_then(|time| Timestamp::try_from(time).ok())
+                .unwrap_or_else(Timestamp::now);
 
             backups.push(Backup {
                 name: stripped,

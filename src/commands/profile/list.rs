@@ -1,5 +1,4 @@
 use crate::{config, jar, profiles};
-
 use clap::ArgMatches;
 use colored::Colorize;
 use std::path::Path;
